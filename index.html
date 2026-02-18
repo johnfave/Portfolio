@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Fave Arranguez Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter', sans-serif;
+}
+
+/* ===== BACKGROUND - BLACK & DARK GREY ===== */
+body{
+  background:linear-gradient(-45deg,#0a0a0a,#1a1a1a,#0d0d0d,#121212);
+  background-size:400% 400%;
+  animation:gradientShift 18s ease infinite;
+  color:#e0e0e0; /* light grey text for readability on black */
+  min-height:100vh;
+  padding:0 1rem 2rem;
+}
+
+@keyframes gradientShift{
+  0%{background-position:0% 0%;}
+  50%{background-position:100% 100%;}
+  100%{background-position:0% 0%;}
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+}
+
+/* ===== NAV - DARK THEME ===== */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0.8rem 2rem;
+  margin:1.5rem auto 2rem;
+  background:rgba(10, 10, 10, 0.8); /* near black with transparency */
+  backdrop-filter:blur(18px);
+  border-radius:3rem;
+  border:1px solid rgba(80, 80, 80, 0.6); /* grey border */
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+
+nav a{
+  text-decoration:none;
+  color:#b0b0b0; /* medium grey */
+  padding:0.5rem 1.2rem;
+  border-radius:2rem;
+  transition:0.3s;
+}
+
+nav a:hover{
+  background:linear-gradient(135deg,#333333,#4d4d4d); /* dark greys */
+  color:white;
+  box-shadow:0 6px 20px rgba(0,0,0,0.8); /* black shadow */
+  cursor:pointer;
+}
+
+/* ===== HERO - DARK THEME ===== */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:2rem;
+  flex-wrap:wrap;
+  gap:3rem;
+  background:rgba(10, 10, 10, 0.7); /* near black with transparency */
+  backdrop-filter:blur(12px);
+  border-radius:3rem;
+  border:1px solid rgba(80, 80, 80, 0.5); /* grey border */
+}
+
+.hero-left {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.hero-right{
+  flex: 1;
+  text-align: left;
+}
+
+.hero h2{
+  font-size:3rem;
+  background:linear-gradient(to right,#ffffff,#a0a0a0,#4d4d4d); /* white to grey to dark grey */
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom: 0.5rem;
+}
+
+/* PROFILE IMAGE - 2x2 STYLE with black/grey border */
+.profile-img{
+  width:200px;
+  height:200px;
+  object-fit:cover;
+  border-radius:0; /* Square shape */
+  margin:0;
+  border:4px solid #4d4d4d; /* medium grey */
+  box-shadow:0 18px 30px -8px #000000; /* black shadow */
+  transition:0.4s;
+}
+
+.profile-img:hover{
+  transform:scale(1.08);
+  border-color:#b0b0b0; /* lighter grey */
+  box-shadow:0 28px 35px -8px #1a1a1a; /* dark grey shadow */
+}
+
+/* TYPING */
+.typing{
+  font-size:1.4rem;
+  margin-top:10px;
+  color:#b0b0b0; /* medium grey */
+}
+
+/* ===== SECTION ===== */
+.section{
+  margin-top:2.5rem;
+}
+
+.card{
+  background:rgba(10, 10, 10, 0.75); /* near black background */
+  backdrop-filter:blur(14px);
+  border-radius:2rem;
+  padding:2.5rem;
+  border:1px solid rgba(80, 80, 80, 0.6); /* grey border */
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  border-color:#b0b0b0; /* lighter grey */
+  box-shadow:0 10px 30px rgba(0,0,0,0.8); /* black shadow */
+}
+
+.card h2{
+  margin-bottom:1.5rem;
+  border-left:6px solid #4d4d4d; /* medium grey */
+  padding-left:1rem;
+  background:linear-gradient(to right,#ffffff,#a0a0a0,#4d4d4d); /* white to grey to dark grey */
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* SKILLS */
+.skills span{
+  display:inline-block;
+  padding:0.6rem 1.4rem;
+  margin:0.4rem;
+  border-radius:2rem;
+  border:1.5px solid #4d4d4d; /* medium grey */
+  background:rgba(30, 30, 30, 0.8); /* dark grey tint */
+  transition:0.3s;
+  color:#d0d0d0;
+}
+
+.skills span:hover{
+  background:linear-gradient(135deg,#333333,#4d4d4d); /* dark greys */
+  box-shadow:0 10px 18px -6px #000000;
+  cursor:pointer;
+  color:white;
+}
+
+/* PROJECTS & ACHIEVEMENTS */
+.project, .achievement{
+  background:rgba(20, 20, 20, 0.9); /* very dark grey */
+  padding:1rem 1.5rem;
+  margin:1rem 0;
+  border-radius:1.5rem;
+  border-left:8px solid #4d4d4d; /* medium grey */
+  transition:0.3s;
+}
+
+.project:hover, .achievement:hover{
+  background:#2a2a2a; /* darker grey */
+  border-left-color:#b0b0b0; /* lighter grey */
+  transform:translateX(8px);
+}
+
+/* CONTACT */
+.contact-info p{
+  margin:1rem 0;
+  font-size:1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color:#cccccc;
+}
+
+.contact-icon {
+  font-size: 1.5rem;
+  min-width: 30px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  margin-top:3rem;
+  padding:1.5rem;
+  font-size:0.9rem;
+  color:#6b6b6b; /* medium-dark grey */
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{
+    flex-direction:column;
+    text-align:center;
+  }
+  .hero-left {
+    justify-content: center;
+  }
+  .hero-right {
+    text-align: center;
+  }
+  .hero h2{
+    font-size:2.2rem;
+  }
+  .profile-img{
+    width:150px;
+    height:150px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- NAV -->
+<nav>
+<ul>
+<li><a href="#personal">Personal</a></li>
+<li><a href="#objective">Objective</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#achievements">Achievements</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-left">
+<!-- 2x2 Picture on the LEFT side - Replace the src with your actual image path -->
+<img src="fave.png" class="profile-img" alt="John Fave Arrnguez">
+<!-- Or use a local image: <img src="your-2x2-image.jpg" class="profile-img" alt="profile"> -->
+</div>
+<div class="hero-right">
+<h2>John Fave Arranguez</h2>
+<p class="typing">Future IT Specialist | Hardware & Software Enthusiast</p>
+</div>
+</section>
+
+<!-- PERSONAL -->
+<section id="personal" class="section">
+<div class="card">
+<h2>👤 Personal Information</h2>
+<p>Name: John Fave Arranguez</p>
+<p>Course: BSIT · 3rd Year</p>
+</div>
+</section>
+
+<!-- OBJECTIVE -->
+<section id="objective" class="section">
+<div class="card">
+<h2>🎯 Career Objective</h2>
+<p>To build a strong foundation in IT and specialize in IT support, hardware maintenance, and network configuration to help organizations efficiently manage their systems.</p>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+<div class="card">
+<h2>🛠 Skills</h2>
+<div class="skills">
+<span>IT Support – Advanced</span>
+<span>Hardware Maintenance – Advanced</span>
+<span>Software Installation – Expert</span>
+<span>Network Configuration – Intermediate</span>
+</div>
+</div>
+</section>
+
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="section">
+<div class="card">
+<h2>🏆 Achievements</h2>
+<div class="achievement"> Call of Duty Mobile Champion </div>
+<div class="achievement"> Represent Kampingganon</div>
+<div class="achievement"> Best in sport man ship award</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+<div class="card">
+<h2>📞 Contact</h2>
+<div class="contact-info">
+<p><span class="contact-icon">📧</span> Email: johnfavearranguez99@gmail.com</p>
+<p><span class="contact-icon">📱</span> Phone: +63 930 125 8485</p>
+<p><span class="contact-icon">📍</span> Address: Bantayan, Philippines</p>
+</div>
+</div>
+</section>
+
+<!-- Optional Footer -->
+<footer>
+  <p>© 2025 John Fave Arranguez </p>
+</footer>
+
+</div>
+</body>
+</html>
